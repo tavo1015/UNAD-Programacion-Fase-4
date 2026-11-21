@@ -9,7 +9,7 @@
 
 ---
 
-## 📌 Descripción del Proyecto
+## Descripción del Proyecto
 
 Este proyecto consiste en el diseño e implementación de un sistema orientado a objetos en Python para la empresa **Software FJ**, especializada en la prestación de servicios tecnológicos empresariales:
 1. **Reserva de Salas** (reuniones de juntas, proyectores, capacidad de asistentes y refrigerios).
@@ -26,43 +26,44 @@ Este proyecto consiste en el diseño e implementación de un sistema orientado a
 
 ---
 
-## 📁 Estructura del Proyecto
+## Estructura del Proyecto
 
 ```text
-fase 4/
-│
-├── core/                           # Núcleo de la aplicación
-│   ├── __init__.py
-│   ├── base.py                     # Clase abstracta EntidadBase
-│   ├── exceptions.py               # Jerarquía de excepciones personalizadas
-│   └── logger.py                   # Registro centralizado de auditoría en software_fj.log
-│
-├── models/                         # Modelos del dominio de negocio (POO)
-│   ├── __init__.py
-│   ├── cliente.py                  # Entidad Cliente con validaciones en vivo
-│   ├── servicios.py                # Clase abstracta Servicio y subclases (Salas, Alquiler, Asesorías)
-│   ├── reserva.py                  # Entidad Reserva, enum de estados y transiciones
-│   └── gestor.py                   # Gestor en memoria RAM de colecciones sin base de datos
-│
-├── gui/                            # Interfaz Gráfica de Usuario (Tkinter / ttk)
-│   ├── __init__.py
-│   └── interfaz.py                 # Ventana principal, banner UNAD y las 3 pestañas
-│
-├── tests/                          # Suite de pruebas y simulación
-│   ├── __init__.py
-│   ├── simulador.py                # Suite de las 10 operaciones con callback estructurado
-│   └── test_completo.py            # Pruebas unitarias automatizadas (unittest)
-│
-├── docs/                           # Guías y anexos oficiales de la actividad
-├── ejecutar_sistema.bat            # Lanzador para Windows (doble clic)
-├── main.py                         # Punto de entrada principal (GUI o CLI según parámetros)
-├── software_fj.log                 # Archivo de auditoría y persistencia de eventos
-└── README.md                       # Documentación del proyecto
+UNAD-Programacion-Fase-4/
+|
+|-- core/                           # Núcleo de la aplicación
+|   |-- __init__.py
+|   |-- base.py                     # Clase abstracta EntidadBase
+|   |-- exceptions.py               # Jerarquía de excepciones personalizadas
+|   +-- logger.py                   # Registro centralizado de auditoría en software_fj.log
+|
+|-- models/                         # Modelos del dominio de negocio (POO)
+|   |-- __init__.py
+|   |-- cliente.py                  # Entidad Cliente con validaciones en vivo
+|   |-- servicios.py                # Clase abstracta Servicio y subclases (Salas, Alquiler, Asesorías)
+|   |-- reserva.py                  # Entidad Reserva, enum de estados y transiciones
+|   +-- gestor.py                   # Gestor en memoria RAM de colecciones sin base de datos
+|
+|-- gui/                            # Interfaz Gráfica de Usuario (Tkinter / ttk)
+|   |-- __init__.py
+|   +-- interfaz.py                 # Ventana principal, banner UNAD y las 3 pestañas
+|
+|-- tests/                          # Suite de pruebas y simulación
+|   |-- __init__.py
+|   |-- simulador.py                # Suite de las 10 operaciones con callback estructurado
+|   |-- test_completo.py            # Pruebas unitarias integrales (unittest)
+|   +-- test_reserva.py             # Pruebas unitarias del módulo Reserva (unittest)
+|
+|-- docs/                           # Guías y anexos oficiales de la actividad
+|-- ejecutar_sistema.bat            # Lanzador para Windows (doble clic)
+|-- main.py                         # Punto de entrada principal (GUI o CLI según parámetros)
+|-- software_fj.log                 # Archivo de auditoría y persistencia de eventos
++-- README.md                       # Documentación del proyecto
 ```
 
 ---
 
-## 🖥️ Módulos de la Interfaz Gráfica (GUI)
+## Módulos de la Interfaz Gráfica (GUI)
 
 La aplicación cuenta con una barra institucional con los datos formales de la **UNAD**, la **ECBTI**, el curso de **Programación 213023** y el estudiante. Dispone de tres pestañas interactivas:
 
@@ -90,7 +91,7 @@ La aplicación cuenta con una barra institucional con los datos formales de la *
 
 ---
 
-## 🚀 Formas de Ejecución
+## Formas de Ejecución
 
 ### Opción A: Lanzador para Windows (Recomendado)
 Hacer doble clic en el archivo `ejecutar_sistema.bat`. El script detectará automáticamente la versión de Python instalada y abrirá la Interfaz Gráfica.
@@ -121,5 +122,5 @@ Hacer doble clic en el archivo `ejecutar_sistema.bat`. El script detectará auto
 
 5. **Ejecutar la suite completa de pruebas unitarias:**
    ```bash
-   python tests/test_completo.py
+   python -m unittest discover -s tests -p "test_*.py" -v
    ```
